@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>📸 Cámara PWA</title>
+  <meta name="theme-color" content="#000000">
+  <link rel="manifest" href="./manifest.json" />
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f9f9f9;
+      margin: 0;
+      height: 100vh; /* ocupa toda la pantalla */
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      overflow: hidden;
+    }
+
+    h1 {
+      color: #333;
+      font-size: 1.8rem;
+      margin-bottom: 8px;
+    }
+
+    p {
+      color: #555;
+      margin: 0 0 20px 0;
+      font-size: 1rem;
+    }
+
+    button {
+      background-color: #007bff;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      padding: 12px 24px;
+      font-size: 16px;
+      cursor: pointer;
+      margin: 10px;
+      transition: all 0.2s ease;
+    }
+
+    button:hover:not(:disabled) {
+      background-color: #0056b3;
+      transform: scale(1.05);
+    }
+
+    button:disabled {
+      background-color: gray;
+      cursor: not-allowed;
+    }
+
+    #cameraContainer {
+      display: none;
+      margin-top: 20px;
+    }
+
+    video, canvas {
+      width: 320px;
+      height: 240px;
+      border-radius: 8px;
+      border: 2px solid #ddd;
+      object-fit: cover;
+    }
+
+    canvas {
+      display: none;
+    }
+
+    /* 🔹 Ajustes para pantallas pequeñas */
+    @media (max-width: 480px) {
+      h1 {
+        font-size: 1.4rem;
+      }
+
+      button {
+        width: 80%;
+        font-size: 14px;
+        padding: 10px;
+      }
+
+      p {
+        font-size: 0.9rem;
+        padding: 0 10px;
+      }
+    }
+  </style>
+
+</head>
+<body>
+  <h1>📸 Cámara PWA</h1>
+  <p>Presiona el botón para abrir la cámara</p>
+
+  <br />
+  <button id="openCamera">Abrir Cámara</button>
+
+  <div id="cameraContainer">
+    <video id="video" autoplay playsinline></video>
+    <canvas id="canvas" width="320" height="240"></canvas>
+    <br />
+    <button id="takePhoto">Tomar Foto</button>
+    <button id="retakePhoto" style="display:none;">Volver a Tomar</button>
+  </div>
+
+  <script src="./app.js"></script>
+  <script>
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('./sw.js')
+        .then(() => console.log('✅ Service Worker registrado'))
+        .catch(err => console.log('❌ Error al registrar SW:', err));
+    }
+  </script>
+</body>
+</html>
